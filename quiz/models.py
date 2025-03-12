@@ -37,6 +37,8 @@ class Question(models.Model):
 
     quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE)
 
+    created_at = jmodels.jDateTimeField(default=now, verbose_name="تاریخ ایجاد")
+
 
 class Answer(models.Model):
     SELECTED_OPTION_CHOICES = (
@@ -49,3 +51,5 @@ class Answer(models.Model):
     user = models.ForeignKey('core.CustomUser', on_delete=models.CASCADE)
 
     selected_option = models.CharField(max_length=2, choices=SELECTED_OPTION_CHOICES)
+
+    created_at = jmodels.jDateTimeField(default=now, verbose_name="تاریخ ایجاد")
