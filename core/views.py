@@ -1,8 +1,14 @@
 from django.contrib.auth import login
+from django.contrib.auth.views import LoginView
 from django.urls import reverse_lazy
 from django.views.generic import FormView
 
-from .forms import SignUpForm
+from .forms import SignUpForm, CustomLoginForm
+
+
+class CustomLoginView(LoginView):
+    form_class = CustomLoginForm
+    template_name = 'core/login.html'
 
 
 class SignUpUserView(FormView):
