@@ -13,3 +13,7 @@ class HomeView(TemplateView):
         except Exception as e:
             print(e)
         return context
+
+
+class ListQuizView(TemplateView):
+    template_name = 'quiz/quiz.html'
