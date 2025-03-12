@@ -20,23 +20,12 @@
     transform: translateY(-2px); /* کمی بالاتر بیاوردن در حالت هورور */  
 }  
 
-/* دکمه ثانویه */  
-.btn-secondary {  
-    background-color: #6c757d; /* رنگ پس زمینه */  
-    color: white; /* رنگ متن */  
-}  
-
-/* افکت هورور */  
-.btn-secondary:hover {  
-    background-color: #5a6268; /* رنگ پس زمینه در حالت هورور */  
-    transform: translateY(-2px); /* کمی بالاتر بیاوردن در حالت هورور */  
-}  
-
 
 /* استایل برای فیلد ورودی */  
 input[type="text"],  
 input[type="email"],  
 input[type="password"] {  
+    margin-top: 16px;
     width: 100%; /* عرض 100 درصد */  
     padding: 10px; /* فاصله داخلی */  
     border: 1px solid #ced4da; /* خط بیرونی */  
