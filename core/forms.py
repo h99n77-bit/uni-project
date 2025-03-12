@@ -11,7 +11,9 @@ class CustomLoginForm(AuthenticationForm):
 
 
 class SignUpForm(UserCreationForm):
-    email = forms.EmailField(required=True)
+    email = forms.EmailField(label="ایمیل", required=True)
+    password1 = forms.CharField(label="رمز عبور", widget=forms.PasswordInput)
+    password2 = forms.CharField(label="تکرار رمز عبور", widget=forms.PasswordInput)
 
     class Meta:
         model = CustomUser
@@ -22,3 +24,8 @@ class SignUpForm(UserCreationForm):
             'password1': 'رمز عبور',
             'password2': 'تکرار رمز عبور',
         }
+
+    def __init__(self, *args, **kwargs):
+        super(SignUpForm, self).__init__(*args, **kwargs)
+        for field_name, field in self.fields.items():
+            field.help_text = ""
