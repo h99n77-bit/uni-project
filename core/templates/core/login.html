@@ -1,21 +1,18 @@
-{% extends '_base.html' %} {% load static %}
-
+{% extends '_base.html' %}
+{% load static %}
 
 {% block link %}
     <link rel="stylesheet" href="{% static 'css/bookshelf.css' %}" />
-
 {% endblock %} 
 
-
 {% block body %}
-
-<section style="width:300px; align-items: center; justify-content: center; direction: rtl; height: 80vh; " class="d-flex flex-column mx-auto" >
-  <h2 class="mb-5">ورود به حساب کاربری</h2>
-  <form method="post">
-    {% csrf_token %} {{ form.as_p }}
-    <button type="submit" class="btn btn-primary col-12 my-3">ورود</button>
-  </form>
-  <p>حساب کاربری ندارید؟ <a href="{% url 'signup' %}">ثبت‌نام کنید</a></p>
-</section>
-
+    <section style="width:300px; align-items: center; justify-content: center; direction: rtl; height: 80vh; " class="d-flex flex-column mx-auto" >
+        <h2 class="mb-5">ورود به حساب کاربری</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary col-12 my-3">ورود</button>
+        </form>
+        <p>حساب کاربری ندارید؟ <a href="{% url 'signup' %}">ثبت‌نام کنید</a></p>
+    </section>
 {% endblock %}
