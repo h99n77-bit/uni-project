@@ -9,6 +9,7 @@ from .forms import SignUpForm, CustomLoginForm
 class CustomLoginView(LoginView):
     form_class = CustomLoginForm
     template_name = 'core/login.html'
+    success_url = reverse_lazy('home')
 
 
 class SignUpUserView(FormView):
