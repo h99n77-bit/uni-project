@@ -1,9 +1,22 @@
+import jdatetime
 from django.db import models
+from django_jalali.db import models as jmodels
+from django.utils.timezone import now
 
 
 class Quiz(models.Model):
-    name = models.CharField(max_length=255)
-    image = models.ImageField(upload_to='quiz_images/')
+    name = models.CharField(max_length=255, verbose_name="نام کوییز")
+    image = models.ImageField(upload_to='quiz_images/', verbose_name="تصویر")
+    description = models.TextField(blank=True, verbose_name="توضیحات")
+
+    created_at = jmodels.jDateTimeField(default=now, verbose_name="تاریخ ایجاد")
+
+    def get_shamsi_date(self):
+        shamsi_date = jdatetime.datetime.fromgregorian(datetime=self.created_at)
+        return shamsi_date.strftime('%Y-%m-%d %H:%M')
+
+    def __str__(self):
+        return self.name
 
 
 class Question(models.Model):
