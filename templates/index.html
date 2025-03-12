@@ -29,7 +29,7 @@
 </section>
 
 <section class="mx-auto mt-5" style="width: 90vw">
-  <a href="" class="btn btn-perimary" dir="rtl">مشاهده همه > </a>
+  <a href="{% url 'quiz' %}" class="btn btn-perimary" dir="rtl">مشاهده همه > </a>
   <div class="card-group">
       {% for quiz in latest_quizzes %}
         <div class="card" dir="rtl">
