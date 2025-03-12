@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
     'core',
     'quiz',
+    'django_jalali',
 ]
 
 MIDDLEWARE = [

@@ -1,6 +1,19 @@
-from django.shortcuts import render
 from django.views.generic import TemplateView
+
+from .models import Quiz
 
 
 class HomeView(TemplateView):
     template_name = 'index.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        try:
+            context['latest_quizzes'] = Quiz.objects.all()[:3]
+        except Exception as e:
+            print(e)
+        return context
+
+
+class ListQuizView(TemplateView):
+    template_name = 'quiz/quiz.html'
