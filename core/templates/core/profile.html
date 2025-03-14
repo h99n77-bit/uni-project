@@ -1,0 +1,23 @@
+{% extends '_base.html' %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2>پروفایل کاربری</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="{{ form.first_name.id_for_label }}" class="form-label">نام</label>
+            {{ form.first_name }}
+        </div>
+        <div class="mb-3">
+            <label for="{{ form.last_name.id_for_label }}" class="form-label">نام خانوادگی</label>
+            {{ form.last_name }}
+        </div>
+        <div class="mb-3">
+            <label for="{{ form.email.id_for_label }}" class="form-label">ایمیل</label>
+            {{ form.email }}
+        </div>
+        <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+    </form>
+</div>
+{% endblock %}
