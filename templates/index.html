@@ -1,75 +1,51 @@
 {% extends '_base.html' %} {% load static %} {% block body %}
 
-<section
-  class="d-flex flex-row mx-auto gap-3 mt-5"
-  dir="rtl"
-  role="document"
-  style="width: 90vw"
->
-  <div style="width: 300px; height: 270px; border-radius: 16px">
-    <img
-      style="
-        width: 300px;
-        height: 270px;
-        border-radius: 8px;
-        border: rgb(177, 177, 177) solid 1px;
-      "
-      src="https://picsum.photos/200/300"
-      alt="A scenic view"
-    />
-  </div>
-
-  <div class="text-center my-auto">
-    <p>
-      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Itaque
-      recusandae eos quidem iure provident in nihil sed aliquam optio eligendi!
-      Beatae quo amet ex earum odio, sint itaque totam ipsum.
-    </p>
-  </div>
-</section>
-
-<section class="mx-auto mt-5" style="width: 90vw">
-  <a href="{% url 'quiz' %}" class="btn btn-perimary" dir="rtl">مشاهده همه > </a>
-  <div class="card-group">
-      {% for quiz in latest_quizzes %}
-        <div class="card" dir="rtl">
+<section class="container text-center mt-5" dir="rtl">
+  <div class="row align-items-center">
+    <div class="col-md-5">
       <img
-        src="{{ quiz.image.url }}"
-        height="200px"
-        class="card-img-top"
-        alt="..."
+        class="img-fluid rounded shadow-sm border border-secondary"
+        src="https://picsum.photos/400/300"
+        alt="A scenic view"
       />
-      <div class="card-body">
-        <h5 class="card-title">{{ quiz.name }}</h5>
-        <p class="card-text">{{ quiz.description }}</p>
-      </div>
-      <div class="card-footer">
-        <small class="text-body-secondary">{{ quiz.get_shamsi_date }}</small>
-      </div>
     </div>
-    {% empty %}
-        <li>هیچ کوییزی موجود نیست.</li>
-    {% endfor %}
-
+    <div class="col-md-7">
+      <p class="lead text-muted">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Itaque recusandae eos quidem iure provident in nihil sed aliquam optio eligendi!
+      </p>
+    </div>
   </div>
 </section>
 
-<section class="text-center mt-5 mx-auto" style="width: 80vw" dir="rtl">
-  <p class="text-justify">
-    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Itaque recusandae
-    eos quidem iure provident in nihil sed aliquam optio eligendi! Beatae quo
-    amet ex earum odio, sint itaque totam ipsum. Lorem ipsum dolor sit amet,
-    consectetur adipisicing elit. Itaque recusandae eos quidem iure provident in
-    nihil sed aliquam optio eligendi! Beatae quo amet ex earum odio, sint itaque
-    totam ipsum. Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-    Itaque recusandae eos quidem iure provident in nihil sed aliquam optio
-    eligendi! Beatae quo amet ex earum odio, sint itaque totam ipsum. Lorem
-    ipsum dolor sit amet, consectetur adipisicing elit. Itaque recusandae eos
-    quidem iure provident in nihil sed aliquam optio eligendi! Beatae quo amet
-    ex earum odio, sint itaque totam ipsum. Lorem ipsum dolor sit amet,
-    consectetur adipisicing elit. Itaque recusandae eos quidem iure provident in
-    nihil sed aliquam optio eligendi! Beatae quo amet ex earum odio, sint itaque
-    totam ipsum.
+<section class="container mt-5" dir="rtl">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold text-primary">کوییزهای جدید</h3>
+    <a href="{% url 'quiz' %}" class="btn btn-primary">مشاهده همه &gt;</a>
+  </div>
+  <div class="row g-4">
+    {% for quiz in latest_quizzes %}
+      <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+          <img src="{{ quiz.image.url }}" class="card-img-top rounded-top" alt="{{ quiz.name }}">
+          <div class="card-body">
+            <h5 class="card-title text-dark">{{ quiz.name }}</h5>
+            <p class="card-text text-muted">{{ quiz.description }}</p>
+          </div>
+          <div class="card-footer bg-light text-end">
+            <small class="text-secondary">{{ quiz.get_shamsi_date }}</small>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-muted">هیچ کوییزی موجود نیست.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container text-center mt-5" dir="rtl">
+  <p class="text-muted lh-lg">
+    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Itaque recusandae eos quidem iure provident in nihil sed aliquam optio eligendi!
   </p>
 </section>
+
 {% endblock %}
