@@ -1,23 +1,26 @@
 {% extends '_base.html' %}
+{% load custom_filters %}
 
 {% block body %}
-<div class="container mt-4">
-    <h2>پروفایل کاربری</h2>
-    <form method="post">
+<div class="container mt-5 p-4 bg-white shadow-lg rounded" dir="rtl">
+    <h2 class="text-center text-primary fw-bold mb-4">پروفایل کاربری</h2>
+    <form method="post" class="needs-validation" novalidate>
         {% csrf_token %}
         <div class="mb-3">
-            <label for="{{ form.first_name.id_for_label }}" class="form-label">نام</label>
-            {{ form.first_name }}
+            <label for="{{ form.first_name.id_for_label }}" class="form-label fw-bold">نام</label>
+            {{ form.first_name|add_class:"form-control shadow-sm" }}
         </div>
         <div class="mb-3">
-            <label for="{{ form.last_name.id_for_label }}" class="form-label">نام خانوادگی</label>
-            {{ form.last_name }}
+            <label for="{{ form.last_name.id_for_label }}" class="form-label fw-bold">نام خانوادگی</label>
+            {{ form.last_name|add_class:"form-control shadow-sm" }}
         </div>
         <div class="mb-3">
-            <label for="{{ form.email.id_for_label }}" class="form-label">ایمیل</label>
-            {{ form.email }}
+            <label for="{{ form.email.id_for_label }}" class="form-label fw-bold">ایمیل</label>
+            {{ form.email|add_class:"form-control shadow-sm" }}
         </div>
-        <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary btn-lg px-4 shadow">ذخیره تغییرات</button>
+        </div>
     </form>
 </div>
 {% endblock %}
