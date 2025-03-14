@@ -1,26 +1,38 @@
-{% extends '_base.html' %}
-{% load custom_filters %}
+{% extends '_base.html' %} {% load custom_filters %} {% block body %}
+<div
+  class="container my-5 p-4 bg-white shadow-lg rounded "
+   
+  dir="rtl"
+>
+  <h2 class="text-center  fw-bold mb-4" style="color: #5D54A4;">پروفایل کاربری</h2>
+  <form method="post" class="needs-validation" novalidate>
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="{{ form.first_name.id_for_label }}" class="form-label fw-bold"
+        >نام</label
+      >
+      {{ form.first_name|add_class:"form-control shadow-sm" }}
+    </div>
+    <div class="mb-3">
+      <label for="{{ form.last_name.id_for_label }}" class="form-label fw-bold"
+        >نام خانوادگی</label
+      >
+      {{ form.last_name|add_class:"form-control shadow-sm" }}
+    </div>
+    <div class="mb-3">
+      <label for="{{ form.email.id_for_label }}" class="form-label fw-bold"
+        >ایمیل</label
+      >
+      {{ form.email|add_class:"form-control shadow-sm" }}
+    </div>
 
-{% block body %}
-<div class="container mt-5 p-4 bg-white shadow-lg rounded" dir="rtl">
-    <h2 class="text-center text-primary fw-bold mb-4">پروفایل کاربری</h2>
-    <form method="post" class="needs-validation" novalidate>
-        {% csrf_token %}
-        <div class="mb-3">
-            <label for="{{ form.first_name.id_for_label }}" class="form-label fw-bold">نام</label>
-            {{ form.first_name|add_class:"form-control shadow-sm" }}
-        </div>
-        <div class="mb-3">
-            <label for="{{ form.last_name.id_for_label }}" class="form-label fw-bold">نام خانوادگی</label>
-            {{ form.last_name|add_class:"form-control shadow-sm" }}
-        </div>
-        <div class="mb-3">
-            <label for="{{ form.email.id_for_label }}" class="form-label fw-bold">ایمیل</label>
-            {{ form.email|add_class:"form-control shadow-sm" }}
-        </div>
-        <div class="text-center">
-            <button type="submit" class="btn btn-primary btn-lg px-4 shadow">ذخیره تغییرات</button>
-        </div>
-    </form>
+    <div class="text-end">
+      <button type="submit" class="hs-btn btn-primary btn-lg px-4 shadow">
+        ذخیره تغییرات
+      </button>
+    </div>
+
+  </form>
+
 </div>
 {% endblock %}

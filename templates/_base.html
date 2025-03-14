@@ -6,18 +6,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/font-awesome.css' %}" />
+
     {% block link %}{% endblock %}
     <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
     <title>{% block title %}{% endblock %}</title>
   </head>
   <body>
-    <nav class="navbar navbar-expand-lg" dir="rtl" style="background: linear-gradient(135deg, #4CAF50, #2E7D32); padding: 15px;">
+    <nav class="navbar navbar-expand-lg" dir="rtl" style="background: linear-gradient(135deg, #5D54A4 35%, #6566a7 100%); padding: 15px;">
       <div class="container-fluid">
         <a class="navbar-brand text-white fw-bold" href="#" style="font-size: 1.5rem;">آزمونیک</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <div class="collapse navbar-collapse gap-3" id="navbarSupportedContent">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
             <li class="nav-item">
               <a class="nav-link text-white" aria-current="page" href="{% url 'home' %}" style="font-size: 1.2rem;">خانه</a>
@@ -27,27 +29,28 @@
             </li>
           </ul>
           {% if user.is_authenticated %}
-            <a href="{% url 'profile' %}" class="btn btn-light text-success fw-bold" style="border-radius: 20px; padding: 8px 20px;">پروفایل</a>
+            <a href="{% url 'profile' %}" class="btn btn-light text-success fw-bold" style="border-radius: 20px; padding: 8px 20px;"> <i class=" fa fa-user" ></i>  پروفایل</a>
             <form action="{% url 'logout' %}" method="post" style="display:inline;">
               {% csrf_token %}
-              <button class="btn btn-danger fw-bold" type="submit" style="border-radius: 20px; padding: 8px 20px;">خروج</button>
+              <button class="btn btn-danger fw-bold" type="submit" style="border-radius: 20px; padding: 8px 20px;"> <i class=" fa fa-sign-out" ></i>  خروج</button>
             </form>
           {% else %}
-            <a href="{% url 'login' %}" class="btn btn-light text-success fw-bold" style="border-radius: 20px; padding: 8px 20px;">ورود</a>
+            <a href="{% url 'login' %}" class="btn btn-light text-success fw-bold" style="border-radius: 20px; padding: 8px 20px;"> <i class=" fa fa-sign-in" ></i> ورود</a>
           {% endif %}
         </div>
       </div>
     </nav>
     {% block body %}{% endblock %}
-    <footer style="background: linear-gradient(135deg, #2E7D32, #1B5E20); color: white; text-align: center; padding: 40px; font-size: 1rem;">
+    
+    <footer style="background:  linear-gradient(135deg, #5D54A4 35%, #6566a7 100%); color: white; text-align: center; padding: 40px; font-size: 1rem;">
       <div class="container">
         <section class="mb-4">
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-facebook-f"></i></a>
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-twitter"></i></a>
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-google"></i></a>
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-instagram"></i></a>
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-linkedin-in"></i></a>
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-github"></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-facebook-f"></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-twitter"></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-google"></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-instagram"></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-linkedin "></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-github"></i></a>
         </section>
         <section class="mb-4">
           <p dir="rtl" style="font-size: 1.1rem;">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</p>

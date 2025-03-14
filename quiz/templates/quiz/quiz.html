@@ -2,72 +2,33 @@
 <link rel="stylesheet" href="{% static 'css/bookshelf.css' %}" />
 {% endblock %} {% block body %}
 
-<div class="row row-cols-1 row-cols-md-3 g-4 mx-auto my-4" style="width: 90vw;">
+<div
+  class="row row-cols-1 row-cols-md-3 g-4 mx-auto my-4"
+  dir="rtl"
+  style="width: 90vw"
+>
+  {% for quiz in latest_quizzes %}
+
   <div class="col">
-    <div class="card">
-      <img src="..." class="card-img-top" alt="..." />
+    <div class="card" dir="rtl">
+      <img
+        src="{{ quiz.image.url }}"
+        class="card-img-top rounded-top"
+        alt="{{ quiz.name }}"
+      />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">
-          This is a longer card with supporting text below as a natural lead-in
-          to additional content. This content is a little bit longer.
-        </p>
-        <a href="#" class="btn btn-primary">Go somewhere</a>
+        <h5 class="card-title text-dark">{{ quiz.name }}</h5>
+        <p class="card-text">{{ quiz.description }}</p>
+        <a href="#" style="color:rgb(49, 49, 49) ; background-color: rgba(240, 255, 255, 0.76); box-shadow: 0 0 15px rgb(196, 201, 201);" class="fw-bold btn btn-primary border border-2 p-2 "
+          >شروع آزمون</a
+        >
       </div>
     </div>
   </div>
-  <div class="col">
-    <div class="card">
-      <img src="..." class="card-img-top" alt="..." />
-      <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">
-          This is a longer card with supporting text below as a natural lead-in
-          to additional content. This content is a little bit longer.
-        </p>
-        <a href="#" class="btn btn-primary">Go somewhere</a>
-      </div>
-    </div>
-  </div>
-  <div class="col">
-    <div class="card">
-      <img src="..." class="card-img-top" alt="..." />
-      <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">
-          This is a longer card with supporting text below as a natural lead-in
-          to additional content. This content is a little bit longer.
-        </p>
-        <a href="#" class="btn btn-primary">Go somewhere</a>
-      </div>
-    </div>
-  </div>
-  <div class="col">
-    <div class="card">
-      <img src="..." class="card-img-top" alt="..." />
-      <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">
-          This is a longer card with supporting text below as a natural lead-in
-          to additional content. This content is a little bit longer.
-        </p>
-        <a href="#" class="btn btn-primary">Go somewhere</a>
-      </div>
-    </div>
-  </div>
-  <div class="col">
-    <div class="card">
-      <img src="..." class="card-img-top" alt="..." />
-      <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">
-          This is a longer card with supporting text below as a natural lead-in
-          to additional content. This content is a little bit longer.
-        </p>
-        <a href="#" class="btn btn-primary">Go somewhere</a>
-      </div>
-    </div>
-  </div>
+
+  {% empty %}
+  <p class="text-center text-muted">هیچ کوییزی موجود نیست.</p>
+  {% endfor %}
 </div>
 
 {% endblock %}

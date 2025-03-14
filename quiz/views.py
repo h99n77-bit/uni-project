@@ -17,3 +17,11 @@ class HomeView(TemplateView):
 
 class ListQuizView(TemplateView):
     template_name = 'quiz/quiz.html'
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        try:
+            context['latest_quizzes'] = Quiz.objects.all()[:3]
+        except Exception as e:
+            print(e)
+        return context
