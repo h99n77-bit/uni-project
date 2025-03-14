@@ -7,218 +7,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}" />
     {% block link %}{% endblock %}
-    <script src="{% static 'js/bootstrap.js' %}"></script>
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
     <title>{% block title %}{% endblock %}</title>
   </head>
   <body>
-
-    <nav class="navbar navbar-expand-lg bg-body-tertiary" dir="rtl">
+    <nav class="navbar navbar-expand-lg" dir="rtl" style="background: linear-gradient(135deg, #4CAF50, #2E7D32); padding: 15px;">
       <div class="container-fluid">
-        <a class="navbar-brand" href="#">آزمونیک</a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
+        <a class="navbar-brand text-white fw-bold" href="#" style="font-size: 1.5rem;">آزمونیک</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="{% url 'home' %}">خانه</a>
+              <a class="nav-link text-white" aria-current="page" href="{% url 'home' %}" style="font-size: 1.2rem;">خانه</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="{% url 'quiz' %}">آزمون ها</a>
+              <a class="nav-link text-white" href="{% url 'quiz' %}" style="font-size: 1.2rem;">آزمون ها</a>
             </li>
-            <!-- <li class="nav-item dropdown">
-              <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                role="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                گزینه ها
-              </a>
-              <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#">Action</a></li>
-                <li><a class="dropdown-item" href="#">Another action</a></li>
-                <li><hr class="dropdown-divider" /></li>
-                <li>
-                  <a class="dropdown-item" href="#">Something else here</a>
-                </li>
-              </ul>
-            </li> -->
           </ul>
-
-            {% if user.is_authenticated %}
-                <a href="{% url 'profile' %}" class="btn btn-outline-success text-center">پروفایل</a>
-
-                <form action="{% url 'logout' %}" method="post" style="display:inline;">
-                    {% csrf_token %}
-                    <button class="btn btn-outline-danger text-center" type="submit">خروج</button>
-                </form>
-            {% else %}
-                <a href="{% url 'login' %}" class="btn btn-outline-success text-center">ورود</a>
-            {% endif %}
+          {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}" class="btn btn-light text-success fw-bold" style="border-radius: 20px; padding: 8px 20px;">پروفایل</a>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+              {% csrf_token %}
+              <button class="btn btn-danger fw-bold" type="submit" style="border-radius: 20px; padding: 8px 20px;">خروج</button>
+            </form>
+          {% else %}
+            <a href="{% url 'login' %}" class="btn btn-light text-success fw-bold" style="border-radius: 20px; padding: 8px 20px;">ورود</a>
+          {% endif %}
         </div>
       </div>
     </nav>
-
-
-
     {% block body %}{% endblock %}
-
-
-    <!-- Footer -->
-    <footer class="bg-body-tertiary text-center">
-      <!-- Grid container -->
-      <div class="container p-4">
-        <!-- Section: Social media -->
+    <footer style="background: linear-gradient(135deg, #2E7D32, #1B5E20); color: white; text-align: center; padding: 40px; font-size: 1rem;">
+      <div class="container">
         <section class="mb-4">
-          <!-- Facebook -->
-          <a
-            data-mdb-ripple-init
-            class="btn btn-outline btn-floating m-1"
-            href="#!"
-            role="button"
-            ><i class="fab fa-facebook-f"></i
-          ></a>
-
-          <!-- Twitter -->
-          <a
-            data-mdb-ripple-init
-            class="btn btn-outline btn-floating m-1"
-            href="#!"
-            role="button"
-            ><i class="fab fa-twitter"></i
-          ></a>
-
-          <!-- Google -->
-          <a
-            data-mdb-ripple-init
-            class="btn btn-outline btn-floating m-1"
-            href="#!"
-            role="button"
-            ><i class="fab fa-google"></i
-          ></a>
-
-          <!-- Instagram -->
-          <a
-            data-mdb-ripple-init
-            class="btn btn-outline btn-floating m-1"
-            href="#!"
-            role="button"
-            ><i class="fab fa-instagram"></i
-          ></a>
-
-          <!-- Linkedin -->
-          <a
-            data-mdb-ripple-init
-            class="btn btn-outline btn-floating m-1"
-            href="#!"
-            role="button"
-            ><i class="fab fa-linkedin-in"></i
-          ></a>
-
-          <!-- Github -->
-          <a
-            data-mdb-ripple-init
-            class="btn btn-outline btn-floating m-1"
-            href="#!"
-            role="button"
-            ><i class="fab fa-github"></i
-          ></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-facebook-f"></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-twitter"></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-google"></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-instagram"></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fab fa-github"></i></a>
         </section>
-        <!-- Section: Social media -->
-
-        <!-- Section: Text -->
         <section class="mb-4">
-          <p dir="rtl">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt
-            distinctio earum repellat quaerat voluptatibus placeat nam, commodi
-            optio pariatur est quia magnam eum harum corrupti dicta, aliquam
-            sequi voluptate quas.
-          </p>
+          <p dir="rtl" style="font-size: 1.1rem;">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</p>
         </section>
-        <!-- Section: Text -->
-
-        <!-- Section: Links -->
-        <section class="">
-          <!--Grid row-->
+        <section>
           <div class="row">
-            <!--Grid column-->
-            <div class="col-lg-6 mb-4 mb-md-0">
-              <h5 class="text-uppercase">آزمون ها</h5>
-
-              <ul class="list-unstyled mb-0">
-                <li>
-                  <a class="text-body" href="#!">Link 1</a>
-                </li>
-                <li>
-                  <a class="text-body" href="#!">Link 2</a>
-                </li>
-                <li>
-                  <a class="text-body" href="#!">Link 3</a>
-                </li>
-                <li>
-                  <a class="text-body" href="#!">Link 4</a>
-                </li>
+            <div class="col-lg-6 mb-4">
+              <h5 class="text-uppercase" style="font-weight: bold;">آزمون ها</h5>
+              <ul class="list-unstyled">
+                <li><a class="text-white" href="#">لینک 1</a></li>
+                <li><a class="text-white" href="#">لینک 2</a></li>
+                <li><a class="text-white" href="#">لینک 3</a></li>
+                <li><a class="text-white" href="#">لینک 4</a></li>
               </ul>
             </div>
-            <!--Grid column-->
-
-            <!--Grid column-->
-            <div class="col-lg-6 mb-4 mb-md-0">
-              <h5 class="text-uppercase">لینک های مفید</h5>
-
-              <ul class="list-unstyled mb-0">
-                <li>
-                  <a class="text-body" href="#!">Link 1</a>
-                </li>
-                <li>
-                  <a class="text-body" href="#!">Link 2</a>
-                </li>
-                <li>
-                  <a class="text-body" href="#!">Link 3</a>
-                </li>
-                <li>
-                  <a class="text-body" href="#!">Link 4</a>
-                </li>
+            <div class="col-lg-6 mb-4">
+              <h5 class="text-uppercase" style="font-weight: bold;">لینک های مفید</h5>
+              <ul class="list-unstyled">
+                <li><a class="text-white" href="#">لینک 1</a></li>
+                <li><a class="text-white" href="#">لینک 2</a></li>
+                <li><a class="text-white" href="#">لینک 3</a></li>
+                <li><a class="text-white" href="#">لینک 4</a></li>
               </ul>
             </div>
-            <!--Grid column-->
           </div>
-          <!--Grid row-->
         </section>
-        <!-- Section: Links -->
       </div>
-      <!-- Grid container -->
-
-      <!-- Copyright -->
-      <div
-        class="text-center p-3"
-        style="background-color: rgba(0, 0, 0, 0.05)"
-      >
-        © 2020 Copyright:
-        <a class="text-reset fw-bold" href="https://mdbootstrap.com/"
-          >MDBootstrap.com</a
-        >
+      <div style="background-color: rgba(0, 0, 0, 0.2); padding: 15px; font-size: 1rem;">
+        © 2024 آزمونیک | <a class="text-white fw-bold" href="#">تمام حقوق محفوظ است</a>
       </div>
-      <!-- Copyright -->
     </footer>
-    <!-- Footer -->
-
-
     {% block script %}{% endblock %}
-
-    <script src="{% static 'js/bootstrap.js' %}"></script>
-    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
-
-    
   </body>
 </html>
