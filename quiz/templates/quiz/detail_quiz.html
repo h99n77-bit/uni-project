@@ -11,19 +11,16 @@
       <div class="col-md-5">  
         <img  
           class="img-fluid rounded shadow-sm border border-secondary"  
-          src="https://picsum.photos/400/300"  
+          src="{{ quiz.image.url }}"
           alt="A scenic view"  
         />  
       </div>  
       <div class="col-md-7">  
-        <p class="text-center h1">عنوان</p>  
-        <p class="lead text-muted">  
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Itaque  
-          recusandae eos quidem iure provident in nihil sed aliquam optio  
-          eligendi!  
-        </p>  
+        <p class="text-center h1">{{ quiz.name }}</p>
+        <p class="lead text-muted">{{ quiz.description }}</p>
       </div>  
-    </div>  
+    </div>
+{#      {{ questions_count }}#}
   </section>  
 
   <form action="post">  
@@ -45,7 +42,17 @@
                 aria-label="Option {{ j }}"
                 {% if j == 2 %}checked{% endif %}
             />
-            <label class="form-check-label" for="question_{{ question.pk }}_option_{{ j }}">{{ question|get_attr:".option_"|add:j }}</label>
+            <label class="form-check-label" for="question_{{ question.pk }}_option_{{ j }}">
+                {% if j == '1' %}
+                    {{ question.option_1 }}
+                {% elif j == '2' %}
+                    {{ question.option_2 }}
+                {% elif j == '3' %}
+                    {{ question.option_3 }}
+                {% elif j == '4' %}
+                    {{ question.option_4 }}
+                {% endif %}
+            </label>
         </div>
     {% endfor %}
 </div>

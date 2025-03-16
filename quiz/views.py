@@ -34,7 +34,9 @@ class DetailQuizView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         try:
-            context['questions'] = Question.objects.filter(quiz=kwargs.get('object'))
+            questions = Question.objects.filter(quiz=kwargs.get('object'))
+            context['questions'] = questions
+            context['questions_count'] = len(questions)
         except Exception as e:
             print(e)
         return context
