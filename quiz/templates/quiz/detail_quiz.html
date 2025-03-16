@@ -27,7 +27,7 @@
 {#      {{ questions_count }}#}
   </section>  
 
-  <form action="post">  
+  <form method="post">
     {% csrf_token %}  
  
     {% for question in questions %}
