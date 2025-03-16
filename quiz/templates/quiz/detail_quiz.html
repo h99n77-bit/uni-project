@@ -1,12 +1,10 @@
-{% extends '_base.html' %}
-{% load custom_filters %}
+{% extends '_base.html' %}  
+{% load custom_filters %}  
 
-{% load static %} 
-
+{% load static %}   
 
 {% block link %}  
 {% endblock %}  
-
 
 {% block body %}  
 <div class="mx-auto my-4" dir="rtl" style="width: 90vw">  
@@ -15,52 +13,50 @@
       <div class="col-md-5">  
         <img  
           class="img-fluid rounded shadow-sm border border-secondary"  
-          src="{{ quiz.image.url }}"
+          src="{{ quiz.image.url }}"  
           alt="A scenic view"  
         />  
       </div>  
       <div class="col-md-7">  
-        <p class="text-center h1">{{ quiz.name }}</p>
-        <p class="lead text-muted">{{ quiz.description }}</p>
+        <p class="text-center h1">{{ quiz.name }}</p>  
+        <p class="lead text-muted">{{ quiz.description }}</p>  
       </div>  
-    </div>
-{#      {{ questions_count }}#}
+    </div>  
   </section>  
 
-  <form action="post">  
+  <form id="quizForm">  
     {% csrf_token %}  
- 
-    {% for question in questions %}
-    <div class="card my-4">  
-      <div class="card-header" id="question_{{ question.id }}"></div>
-      <p class="m-3">{{ question.question }}</p>
-      <hr />  
-      <div class="card-body">
-    {% for j in '1234' %}
-        <div class="form-check mb-3 d-flex flex-row gap-5 align-items-center">
-            <input
-                class="form-check-input me-2"
-                type="radio"
-                name="question_{{ question.pk }}"
-                id="question_{{ question.pk }}_option_{{ j }}"
-                aria-label="Option {{ j }}"
-                {% if j == 2 %}checked{% endif %}
-            />
-            <label class="form-check-label" for="question_{{ question.pk }}_option_{{ j }}">
-                {% if j == '1' %}
-                    {{ question.option_1 }}
-                {% elif j == '2' %}
-                    {{ question.option_2 }}
-                {% elif j == '3' %}
-                    {{ question.option_3 }}
-                {% elif j == '4' %}
-                    {{ question.option_4 }}
-                {% endif %}
-            </label>
-        </div>
-    {% endfor %}
-</div>
 
+    {% for question in questions %}  
+    <div class="card my-4">  
+      <div class="card-header" id="question_{{ question.id }}"></div>  
+      <p class="m-3">{{ question.question }}</p>  
+      <hr />  
+      <div class="card-body">  
+        {% for j in '1234' %}  
+          <div class="form-check mb-3 d-flex flex-row gap-5 align-items-center">  
+              <input  
+                  class="form-check-input me-2"  
+                  type="radio"  
+                  name="question_{{ question.pk }}"  
+                  id="question_{{ question.pk }}_option_{{ j }}"  
+                  aria-label="Option {{ j }}"  
+                  {% if j == 2 %}checked{% endif %}  
+              />  
+              <label class="form-check-label" for="question_{{ question.pk }}_option_{{ j }}">  
+                  {% if j == '1' %}  
+                      {{ question.option_1 }}  
+                  {% elif j == '2' %}  
+                      {{ question.option_2 }}  
+                  {% elif j == '3' %}  
+                      {{ question.option_3 }}  
+                  {% elif j == '4' %}  
+                      {{ question.option_4 }}  
+                  {% endif %}  
+              </label>  
+          </div>  
+        {% endfor %}  
+      </div>  
     </div>  
     {% endfor %}  
 
@@ -74,35 +70,60 @@
 </div>  
 {% endblock %}  
 
-
-{% block script %}
- 
-
-<script>
-  // تابع برای افزودن عدد به عناصر بر اساس ID
-  function assignNumberToQuestions() {
-    // به تعداد سوالات پیش‌فرض (3) می‌توانید این عدد را تغییر دهید
-    const totalQuestions = {{ questions_count }} ;
-
-    for (let i = 1; i <= totalQuestions; i++) {
-      // دریافت عنصر با ID مستقیم
-      const questionElement = document.getElementById(`question_${i}`);
-
-      // چک کردن وجود عنصر
-      if (questionElement) {
-        // قرار دادن عدد در داخل عنصر
-        questionElement.innerHTML += ` سوال: ${i}`;
-      }
-    }
-  }
-
-  // اجرای تابع بعد از بارگذاری صفحه
-  window.onload = function () {
-    assignNumberToQuestions();
-  };
-</script>
-
-{% endblock %}
+{% block script %}  
+<script>  
 
 
+const answers = {}; // Object to store selected answers  
+const questionArray = {}; // Array to store questions with selected answers  
 
+function createQuestionArray() {  
+    const totalQuestions = {{ questions_count }}; // Total number of questions  
+
+    for (let i = 0; i < totalQuestions; i++) {  
+        questionArray[i] = []; // Initialize each question with an empty array  
+        
+        const questionElement = document.getElementById(`question_${i + 1}`);  
+        if (questionElement) {  
+            questionElement.innerHTML += ` - شماره سوال: ${i + 1}`; // Display question number  
+        }  
+    }  
+
+    console.log('Initial Question Array:', questionArray); // Print initial question array to console  
+}  
+
+// Add change event listener to all radio buttons  
+document.querySelectorAll('input[type="radio"]').forEach(radio => {  
+    radio.addEventListener('change', function() {  
+        const questionId = radio.name.split('_')[1]; 
+        answers[questionId] = radio.id;  
+
+        questionArray[questionId - 1][0] = questionId; 
+        questionArray[questionId - 1][1] =  radio.id.split('_')[3]; 
+
+
+
+        console.log( questionId);  
+        console.log('Updated Selected Answers:', answers);  
+        console.log('Updated Question Array:', questionArray);  
+    });  
+});  
+
+// Handle form submission  
+document.getElementById('quizForm').addEventListener('submit', function(event) {  
+    event.preventDefault(); // Prevent default form submission  
+
+    console.log('Final Selected Answers:', answers); // Log final selected answers  
+    console.log('Final Question Array:', questionArray); // Log final question array  
+
+    // Send answers to the server or process them as needed  
+});  
+
+// Run function after page load  
+window.onload = function() {  
+    createQuestionArray();  
+};  
+
+
+</script>  
+{% endblock %}  
