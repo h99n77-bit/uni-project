@@ -53,3 +53,9 @@ class Answer(models.Model):
     selected_option = models.CharField(max_length=2, choices=SELECTED_OPTION_CHOICES)
 
     created_at = jmodels.jDateTimeField(default=now, verbose_name="تاریخ ایجاد")
+
+    @property
+    def is_correct(self):
+        if self.selected_option == self.question.correct_option:
+            return True
+        return False

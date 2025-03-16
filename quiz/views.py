@@ -1,6 +1,6 @@
 from django.views.generic import TemplateView, DetailView
 
-from .models import Quiz
+from .models import Quiz, Question
 
 
 class HomeView(TemplateView):
@@ -30,3 +30,11 @@ class ListQuizView(TemplateView):
 class DetailQuizView(DetailView):
     template_name = 'quiz/detail_quiz.html'
     model = Quiz
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        try:
+            context['questions'] = Question.objects.filter(quiz=kwargs.get('object'))
+        except Exception as e:
+            print(e)
+        return context
