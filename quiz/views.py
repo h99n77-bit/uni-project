@@ -47,19 +47,21 @@ def submit_answer(request):
     if request.method == 'POST' and request.headers.get('X-Requested-With') == 'XMLHttpRequest':
         answers = request.POST.get('answers')
 
-        for answer in answers:
-            question = Question.objects.get(pk=answer[0])
-            if answer[1] == 1:
-                selected_option = 'o1'
-            elif answer[1] == 2:
-                selected_option = 'o2'
-            elif answer[1] == 3:
-                selected_option = 'o3'
-            else:
-                selected_option = 'o4'
+        try:
+            for answer in answers:
+                question = Question.objects.get(pk=answer[0])
+                if answer[1] == 1:
+                    selected_option = 'o1'
+                elif answer[1] == 2:
+                    selected_option = 'o2'
+                elif answer[1] == 3:
+                    selected_option = 'o3'
+                else:
+                    selected_option = 'o4'
 
-            Answer.objects.create(question=question, user=request.user,
-                                  selected_option=selected_option)
-        return JsonResponse({'status': 'success', 'message': 'جواب‌ها ثبت شدند!'})
-
+                Answer.objects.create(question=question, user=request.user,
+                                      selected_option=selected_option)
+            return JsonResponse({'status': 'success', 'message': 'جواب‌ها ثبت شدند!'})
+        except Exception as e:
+            return JsonResponse({'status': 'error', 'message': 'خطایی رخ داده است!'}, status=400)
     return JsonResponse({'status': 'error', 'message': 'درخواست نامعتبر است!'}, status=400)
