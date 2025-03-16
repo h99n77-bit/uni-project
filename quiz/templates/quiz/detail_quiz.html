@@ -1,4 +1,6 @@
-{% extends '_base.html' %}  
+{% extends '_base.html' %}
+{% load custom_filters %}
+
 {% load static %}  
 {% block link %}  
 {% endblock %}  
@@ -27,33 +29,27 @@
   <form action="post">  
     {% csrf_token %}  
  
-    {% for i in range(1, 5) %}  
+    {% for question in questions %}
     <div class="card">  
-      <div class="card-header">شماره سوال {{ i }}</div>  
-      <p class="m-3">  
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate,  
-        aperiam dignissimos quibusdam molestias ducimus animi accusamus tenetur  
-        dolor eum voluptatibus impedit aspernatur. At ea minima voluptatem  
-        quidem alias, officia quia!  
-      </p>  
+      <div class="card-header">شماره سوال </div>
+      <p class="m-3">{{ question.question }}</p>
       <hr />  
-      <div class="card-body">  
-        {% for j in range(1, 5) %}  
-        <div class="form-check mb-3 d-flex flex-row gap-5 align-items-center">  
-          <input  
-            class="form-check-input me-2"  
-            type="radio"  
-            name="question_{{ i }}"  
-            id="question_{{ i }}_option_{{ j }}"  
-            aria-label="Option {{ j }}"  
-            {% if j == 2 %}checked{% endif %}  
-          />  
-          <label class="form-check-label" for="question_{{ i }}_option_{{ j }}">  
-            گزینه {{ j }}  
-          </label>  
-        </div>  
-        {% endfor %}  
-      </div>  
+      <div class="card-body">
+    {% for j in '1234' %}
+        <div class="form-check mb-3 d-flex flex-row gap-5 align-items-center">
+            <input
+                class="form-check-input me-2"
+                type="radio"
+                name="question_{{ question.pk }}"
+                id="question_{{ question.pk }}_option_{{ j }}"
+                aria-label="Option {{ j }}"
+                {% if j == 2 %}checked{% endif %}
+            />
+            <label class="form-check-label" for="question_{{ question.pk }}_option_{{ j }}">{{ question|get_attr:".option_"|add:j }}</label>
+        </div>
+    {% endfor %}
+</div>
+
     </div>  
     {% endfor %}  
 
