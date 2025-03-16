@@ -1,0 +1,68 @@
+{% extends '_base.html' %}  
+{% load static %}  
+{% block link %}  
+{% endblock %}  
+{% block body %}  
+<div class="mx-auto my-4" dir="rtl" style="width: 90vw">  
+  <section class="my-3">  
+    <div class="row align-items-center">  
+      <div class="col-md-5">  
+        <img  
+          class="img-fluid rounded shadow-sm border border-secondary"  
+          src="https://picsum.photos/400/300"  
+          alt="A scenic view"  
+        />  
+      </div>  
+      <div class="col-md-7">  
+        <p class="text-center h1">عنوان</p>  
+        <p class="lead text-muted">  
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Itaque  
+          recusandae eos quidem iure provident in nihil sed aliquam optio  
+          eligendi!  
+        </p>  
+      </div>  
+    </div>  
+  </section>  
+
+  <form action="post">  
+    {% csrf_token %}  
+ 
+    {% for i in range(1, 5) %}  
+    <div class="card">  
+      <div class="card-header">شماره سوال {{ i }}</div>  
+      <p class="m-3">  
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate,  
+        aperiam dignissimos quibusdam molestias ducimus animi accusamus tenetur  
+        dolor eum voluptatibus impedit aspernatur. At ea minima voluptatem  
+        quidem alias, officia quia!  
+      </p>  
+      <hr />  
+      <div class="card-body">  
+        {% for j in range(1, 5) %}  
+        <div class="form-check mb-3 d-flex flex-row gap-5 align-items-center">  
+          <input  
+            class="form-check-input me-2"  
+            type="radio"  
+            name="question_{{ i }}"  
+            id="question_{{ i }}_option_{{ j }}"  
+            aria-label="Option {{ j }}"  
+            {% if j == 2 %}checked{% endif %}  
+          />  
+          <label class="form-check-label" for="question_{{ i }}_option_{{ j }}">  
+            گزینه {{ j }}  
+          </label>  
+        </div>  
+        {% endfor %}  
+      </div>  
+    </div>  
+    {% endfor %}  
+
+    <input  
+      type="submit"  
+      class="btn text-white my-4"  
+      style="background-color: #5d54a4"  
+      value="ثبت و پایان آزمون"  
+    />  
+  </form>  
+</div>  
+{% endblock %}  

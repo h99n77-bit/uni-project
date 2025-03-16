@@ -5,6 +5,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="{% static 'css/bookshelf.css' %}" />
     <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}" />
     <link rel="stylesheet" href="{% static 'css/font-awesome.css' %}" />
 
@@ -13,60 +22,142 @@
     <title>{% block title %}{% endblock %}</title>
   </head>
   <body>
-    <nav class="navbar navbar-expand-lg" dir="rtl" style="background: linear-gradient(135deg, #5D54A4 35%, #6566a7 100%); padding: 15px;">
+    <nav
+      class="navbar navbar-expand-lg"
+      dir="rtl"
+      style="
+        background: linear-gradient(135deg, #5d54a4 35%, #6566a7 100%);
+        padding: 15px;
+      "
+    >
       <div class="container-fluid">
-        <a class="navbar-brand text-white fw-bold" href="#" style="font-size: 1.5rem;">آزمونیک</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <a
+          class="navbar-brand text-white fw-bold"
+          href="#"
+          style="font-size: 1.5rem"
+          >آزمونیک</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse gap-3" id="navbarSupportedContent">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
             <li class="nav-item">
-              <a class="nav-link text-white" aria-current="page" href="{% url 'home' %}" style="font-size: 1.2rem;">خانه</a>
+              <a
+                class="nav-link text-white"
+                aria-current="page"
+                href="{% url 'home' %}"
+                style="font-size: 1.2rem"
+                >خانه</a
+              >
             </li>
             <li class="nav-item">
-              <a class="nav-link text-white" href="{% url 'quiz' %}" style="font-size: 1.2rem;">آزمون ها</a>
+              <a
+                class="nav-link text-white"
+                href="{% url 'quiz' %}"
+                style="font-size: 1.2rem"
+                >آزمون ها</a
+              >
             </li>
           </ul>
           {% if user.is_authenticated %}
-            <a href="{% url 'profile' %}" class="btn btn-light text-success fw-bold" style="border-radius: 20px; padding: 8px 20px;"> <i class=" fa fa-user" ></i>  پروفایل</a>
-            <form action="{% url 'logout' %}" method="post" style="display:inline;">
-              {% csrf_token %}
-              <button class="btn btn-danger fw-bold" type="submit" style="border-radius: 20px; padding: 8px 20px;"> <i class=" fa fa-sign-out" ></i>  خروج</button>
-            </form>
+          <a
+            href="{% url 'profile' %}"
+            class="btn btn-light text-success fw-bold"
+            style="border-radius: 20px; padding: 8px 20px"
+          >
+            <i class="fa fa-user"></i> پروفایل</a
+          >
+          <form
+            action="{% url 'logout' %}"
+            method="post"
+            style="display: inline"
+          >
+            {% csrf_token %}
+            <button
+              class="btn btn-danger fw-bold"
+              type="submit"
+              style="border-radius: 20px; padding: 8px 20px"
+            >
+              <i class="fa fa-sign-out"></i> خروج
+            </button>
+          </form>
           {% else %}
-            <a href="{% url 'login' %}" class="btn btn-light text-success fw-bold" style="border-radius: 20px; padding: 8px 20px;"> <i class=" fa fa-sign-in" ></i> ورود</a>
+          <a
+            href="{% url 'login' %}"
+            class="btn btn-light text-success fw-bold"
+            style="border-radius: 20px; padding: 8px 20px"
+          >
+            <i class="fa fa-sign-in"></i> ورود</a
+          >
           {% endif %}
         </div>
       </div>
     </nav>
     {% block body %}{% endblock %}
-    
-    <footer style="background:  linear-gradient(135deg, #5D54A4 35%, #6566a7 100%); color: white; text-align: center; padding: 40px; font-size: 1rem;">
+
+    <footer
+      style="
+        background: linear-gradient(135deg, #5d54a4 35%, #6566a7 100%);
+        color: white;
+        text-align: center;
+        padding: 40px;
+        font-size: 1rem;
+      "
+    >
       <div class="container">
         <section class="mb-4">
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-facebook-f"></i></a>
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-twitter"></i></a>
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-google"></i></a>
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-instagram"></i></a>
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-linkedin "></i></a>
-          <a class="btn btn-outline-light btn-floating m-1" href="#"><i class="fa fa-github"></i></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"
+            ><i class="fa fa-facebook-f"></i
+          ></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"
+            ><i class="fa fa-twitter"></i
+          ></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"
+            ><i class="fa fa-google"></i
+          ></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"
+            ><i class="fa fa-instagram"></i
+          ></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"
+            ><i class="fa fa-linkedin"></i
+          ></a>
+          <a class="btn btn-outline-light btn-floating m-1" href="#"
+            ><i class="fa fa-github"></i
+          ></a>
         </section>
         <section class="mb-4">
-          <p dir="rtl" style="font-size: 1.1rem;">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</p>
+          <p dir="rtl" style="font-size: 1.1rem">
+            لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
+            استفاده از طراحان گرافیک است.
+          </p>
         </section>
         <section>
           <div class="row">
             <div class="col-lg-6 mb-4">
-              <h5 class="text-uppercase" style="font-weight: bold;">لینک های مفید</h5>
+              <h5 class="text-uppercase" style="font-weight: bold">
+                لینک های مفید
+              </h5>
               <ul class="list-unstyled">
-                <li><a class="text-white" href="{% url 'quiz' %}">آزمون ها</a></li>
+                <li>
+                  <a class="text-white" href="{% url 'quiz' %}">آزمون ها</a>
+                </li>
                 <li><a class="text-white" href="{% url 'home' %}">خانه</a></li>
-                <li><a class="text-white" href="{% url 'quiz' %}">همه آزمون ها</a></li>
+                <li>
+                  <a class="text-white" href="{% url 'quiz' %}">همه آزمون ها</a>
+                </li>
               </ul>
             </div>
             <div class="col-lg-6 mb-4">
-              <h5 class="text-uppercase" style="font-weight: bold;">آزمون ها</h5>
+              <h5 class="text-uppercase" style="font-weight: bold">آزمون ها</h5>
               <ul class="list-unstyled">
                 <li><a class="text-white" href="#">لینک 1</a></li>
                 <li><a class="text-white" href="#">لینک 2</a></li>
@@ -77,8 +168,15 @@
           </div>
         </section>
       </div>
-      <div style="background-color: rgba(0, 0, 0, 0.2); padding: 15px; font-size: 1rem;">
-        © 2024 آزمونیک | <a class="text-white fw-bold" href="#">تمام حقوق محفوظ است</a>
+      <div
+        style="
+          background-color: rgba(0, 0, 0, 0.2);
+          padding: 15px;
+          font-size: 1rem;
+        "
+      >
+        © 2024 آزمونیک |
+        <a class="text-white fw-bold" href="#">تمام حقوق محفوظ است</a>
       </div>
     </footer>
     {% block script %}{% endblock %}

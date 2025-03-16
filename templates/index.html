@@ -1,6 +1,4 @@
-{% extends '_base.html' %}
-{% load static %}
-{% block body %}
+{% extends '_base.html' %} {% load static %} {% block body %}
 
 <section class="container text-center mt-5" dir="rtl">
   <div class="row align-items-center">
@@ -13,7 +11,9 @@
     </div>
     <div class="col-md-7">
       <p class="lead text-muted">
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Itaque recusandae eos quidem iure provident in nihil sed aliquam optio eligendi!
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Itaque
+        recusandae eos quidem iure provident in nihil sed aliquam optio
+        eligendi!
       </p>
     </div>
   </div>
@@ -21,14 +21,24 @@
 
 <section class="container mt-5" dir="rtl">
   <div class="d-flex justify-content-between align-items-center mb-3">
-    <h3 class="fw-bold " style="color: #5D54A4;">کوییزهای جدید</h3>
-    <a href="{% url 'quiz' %}" class="btn text-white" style="background-color: #5D54A4;">مشاهده همه &gt;</a>
+    <h3 class="fw-bold" style="color: #5d54a4">کوییزهای جدید</h3>
+    <a
+      href="{% url 'quiz' %}"
+      class="btn text-white"
+      style="background-color: #5d54a4"
+      >مشاهده همه &gt;</a
+    >
   </div>
   <div class="row g-4">
     {% for quiz in latest_quizzes %}
-      <div class="col-md-4">
+    <div class="col-md-4">
+      <a href="#" style="text-decoration: none;" >
         <div class="card shadow-sm border-0 h-100">
-          <img src="{{ quiz.image.url }}" class="card-img-top rounded-top" alt="{{ quiz.name }}">
+          <img
+            src="{{ quiz.image.url }}"
+            class="card-img-top rounded-top"
+            alt="{{ quiz.name }}"
+          />
           <div class="card-body">
             <h5 class="card-title text-dark">{{ quiz.name }}</h5>
             <p class="card-text text-muted">{{ quiz.description }}</p>
@@ -37,16 +47,18 @@
             <small class="text-secondary">{{ quiz.get_shamsi_date }}</small>
           </div>
         </div>
-      </div>
+      </a>
+    </div>
     {% empty %}
-      <p class="text-center text-muted">هیچ کوییزی موجود نیست.</p>
+    <p class="text-center text-muted">هیچ کوییزی موجود نیست.</p>
     {% endfor %}
   </div>
 </section>
 
 <section class="container text-center mt-5" dir="rtl">
   <p class="text-muted lh-lg">
-    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Itaque recusandae eos quidem iure provident in nihil sed aliquam optio eligendi!
+    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Itaque recusandae
+    eos quidem iure provident in nihil sed aliquam optio eligendi!
   </p>
 </section>
 
