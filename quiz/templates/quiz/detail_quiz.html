@@ -24,7 +24,7 @@
     </div>  
   </section>  
 
-  <form id="quizForm">  
+  <form method="post" id="quizForm">
     {% csrf_token %}  
 
     {% for question in questions %}  
