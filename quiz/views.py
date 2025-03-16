@@ -1,4 +1,4 @@
-from django.views.generic import TemplateView
+from django.views.generic import TemplateView, DetailView
 
 from .models import Quiz
 
@@ -25,3 +25,8 @@ class ListQuizView(TemplateView):
         except Exception as e:
             print(e)
         return context
+
+
+class DetailQuizView(DetailView):
+    template_name = 'quiz/detail_quiz.html'
+    model = Quiz

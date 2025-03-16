@@ -19,7 +19,7 @@
       <div class="card-body">
         <h5 class="card-title text-dark">{{ quiz.name }}</h5>
         <p class="card-text">{{ quiz.description }}</p>
-        <a href="#" style="color:rgb(49, 49, 49) ; background-color: rgba(240, 255, 255, 0.76); box-shadow: 0 0 15px rgb(196, 201, 201);" class="fw-bold btn btn-primary border border-2 p-2 "
+        <a href="{% url 'detail-quiz' quiz.pk %}" style="color:rgb(49, 49, 49) ; background-color: rgba(240, 255, 255, 0.76); box-shadow: 0 0 15px rgb(196, 201, 201);" class="fw-bold btn btn-primary border border-2 p-2 "
           >شروع آزمون</a
         >
       </div>
