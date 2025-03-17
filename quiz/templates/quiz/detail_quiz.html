@@ -144,16 +144,34 @@
     });  
 });
 
-
 // Handle form submission  
 document.getElementById('quizForm').addEventListener('submit', function(event) {  
-    event.preventDefault(); // Prevent default form submission  
+  event.preventDefault(); 
+  $.ajax({
+      type: 'POST',
+      url: '/submit-answer/',
+      data: {
+          answers: questionArray,
+      },
+      headers: {
+          'X-CSRFToken': $('input[name="csrfmiddlewaretoken"]').val()
+      },
+      success: function () {
+          alert("kooooo");
+      },
+      error: function (data) {
+          if (data.responseJSON && data.responseJSON.error) {
+              alert(data.responseJSON.error);
+          } else {
+              alert('An error occurred.');
+          }
+      }
+  });
 
-    console.log('Final Selected Answers:', answers); // Log final selected answers  
-    console.log('Final Question Array:', questionArray); // Log final question array  
+  console.log('Final Question Array:', questionArray); // Log final question array  
 
-    // Send answers to the server or process them as needed  
-});  
+  // Send answers to the server or process them as needed  
+});
 
 // Run function after page load  
 window.onload = function() {  
