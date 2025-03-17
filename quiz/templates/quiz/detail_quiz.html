@@ -136,7 +136,7 @@
         const questionId = parseInt(dataHSID, 10);  
         answers[questionId] = radio.id;
  
-        questionArray[questionId - 1][0] = questionId;
+        questionArray[questionId - 1][0] = radio.id.split('_')[1];
         questionArray[questionId - 1][1] = radio.id.split('_')[3];
 
         console.log('Updated Selected Answers:', answers);
