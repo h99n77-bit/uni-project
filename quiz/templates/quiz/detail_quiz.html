@@ -7,6 +7,8 @@
 {% endblock %}  
 
 {% block body %}  
+ 
+
 <div class="mx-auto my-4" dir="rtl" style="width: 90vw">  
   <section class="my-3">  
     <div class="row align-items-center">  
@@ -29,13 +31,14 @@
 
     {% for question in questions %}  
     <div class="card my-4">  
-      <div class="card-header" id="question_{{ question.id }}"></div>  
+      <div class="card-header" data-HSID="" id="question_{{ question.id }}"></div>  
       <p class="m-3">{{ question.question }}</p>  
       <hr />  
       <div class="card-body">  
         {% for j in '1234' %}  
           <div class="form-check mb-3 d-flex flex-row gap-5 align-items-center">  
               <input  
+                  data-HSID=""
                   class="form-check-input me-2"  
                   type="radio"  
                   name="question_{{ question.pk }}"  
@@ -68,46 +71,79 @@
     />  
   </form>  
 </div>  
+
+
 {% endblock %}  
 
 {% block script %}  
 <script>  
 
+  const answers = {}; 
+  const questionArray = {}; 
+  const questionIds = [];
+  
+  
+  function createQuestionArray() {  
+      const totalQuestions = {{ questions_count}}; // Ensure questions_count is a valid number
+      let id = 0
+  
+      document.querySelectorAll('div.card-header[id^="question_"]').forEach(div => {
+          questionIds.push(div.id); // اضافه کردن id به آرایه
+          
+      });
+  
+      // حلقه برای پردازش سوالات
+    for (let i = 0; i < totalQuestions; i++) { 
+      questionArray[i] = [];  
 
-const answers = {}; // Object to store selected answers  
-const questionArray = {}; // Array to store questions with selected answers  
+      const questionElement = document.getElementById(questionIds[i]);  
+      if (questionElement) {  
+          questionElement.innerHTML += ` سوال: ${id + 1}`; // نمایش شماره سوال  
+          
+          // تنظیم dynamic data-HSID
+          questionElement.setAttribute('data-HSID', `${id + 1}`);
+          
+          // اگر می‌خواهید از مقدار dynamic در جایی استفاده کنید می‌توانید اضافه کنید.
+          questionArray[i].push(`HSID_${id + 1}`); 
 
-function createQuestionArray() {  
-    const totalQuestions = {{ questions_count }}; // Total number of questions  
+          id++; // افزایش شماره سوال
+      }  
+  }  
+  
+  }  
 
-    for (let i = 0; i < totalQuestions; i++) {  
-        questionArray[i] = []; // Initialize each question with an empty array  
-        
-        const questionElement = document.getElementById(`question_${i + 1}`);  
-        if (questionElement) {  
-            questionElement.innerHTML += ` - شماره سوال: ${i + 1}`; // Display question number  
-        }  
-    }  
 
-    console.log('Initial Question Array:', questionArray); // Print initial question array to console  
-}  
-
-// Add change event listener to all radio buttons  
-document.querySelectorAll('input[type="radio"]').forEach(radio => {  
+  document.querySelectorAll('input[type="radio"]').forEach(radio => {  
     radio.addEventListener('change', function() {  
-        const questionId = radio.name.split('_')[1]; 
-        answers[questionId] = radio.id;  
+        // استخراج شماره سوال از name خاصیت radio
+        const questionIdFromName = radio.name.split('_')[1]; 
 
-        questionArray[questionId - 1][0] = questionId; 
-        questionArray[questionId - 1][1] =  radio.id.split('_')[3]; 
+        // پیدا کردن div.card-header مربوط به این سوال
+        const parentDiv = document.querySelector(`div.card-header[id="question_${questionIdFromName}"]`);
 
+        if (!parentDiv) {
+            console.error('No matching question container found for radio:', radio);
+            return;
+        }
 
+        const dataHSID = parentDiv.getAttribute('data-hsid');
+        
+        if (!dataHSID) {
+            console.error('data-HSID not found for question container:', parentDiv);
+            return;
+        }
 
-        console.log( questionId);  
-        console.log('Updated Selected Answers:', answers);  
-        console.log('Updated Question Array:', questionArray);  
+        const questionId = parseInt(dataHSID, 10);  
+        answers[questionId] = radio.id;
+ 
+        questionArray[questionId - 1][0] = questionId;
+        questionArray[questionId - 1][1] = radio.id.split('_')[3];
+
+        console.log('Updated Selected Answers:', answers);
+        console.log('Updated Question Array:', questionArray);
     });  
-});  
+});
+
 
 // Handle form submission  
 document.getElementById('quizForm').addEventListener('submit', function(event) {  
