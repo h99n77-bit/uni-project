@@ -45,6 +45,7 @@ class DetailQuizView(DetailView):
 
 def submit_answer(request):
     if request.method == 'POST' and request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        print(request.POST)
         answers = request.POST.get('answers')
 
         try:
@@ -63,5 +64,6 @@ def submit_answer(request):
                                       selected_option=selected_option)
             return JsonResponse({'status': 'success', 'message': 'جواب‌ها ثبت شدند!'})
         except Exception as e:
+            print(e)
             return JsonResponse({'status': 'error', 'message': 'خطایی رخ داده است!'}, status=400)
     return JsonResponse({'status': 'error', 'message': 'درخواست نامعتبر است!'}, status=400)
