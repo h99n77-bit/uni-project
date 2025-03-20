@@ -77,107 +77,75 @@
 
 {% block script %}  
 <script>  
+const answers = {};
+const questionArray = [];
+const questionIds = [];
 
-  const answers = {}; 
-  const questionArray = {}; 
-  const questionIds = [];
-  
-  
-  function createQuestionArray() {  
-      const totalQuestions = {{ questions_count}}; // Ensure questions_count is a valid number
-      let id = 0
-  
-      document.querySelectorAll('div.card-header[id^="question_"]').forEach(div => {
-          questionIds.push(div.id); // اضافه کردن id به آرایه
-          
-      });
-  
-      // حلقه برای پردازش سوالات
-    for (let i = 0; i < totalQuestions; i++) { 
-      questionArray[i] = [];  
+function createQuestionArray() {
+    const totalQuestions = {{ questions_count }}; // مطمئن شو این مقدار درست پاس داده می‌شه
+    let id = 0;
 
-      const questionElement = document.getElementById(questionIds[i]);  
-      if (questionElement) {  
-          questionElement.innerHTML += ` سوال: ${id + 1}`; // نمایش شماره سوال  
-          
-          // تنظیم dynamic data-HSID
-          questionElement.setAttribute('data-HSID', `${id + 1}`);
-          
-          // اگر می‌خواهید از مقدار dynamic در جایی استفاده کنید می‌توانید اضافه کنید.
-          questionArray[i].push(`HSID_${id + 1}`); 
+    document.querySelectorAll('div.card-header[id^="question_"]').forEach(div => {
+        questionIds.push(div.id); // ذخیره idها
+    });
 
-          id++; // افزایش شماره سوال
-      }  
-  }  
-  
-  }  
+    for (let i = 0; i < totalQuestions; i++) {
+        questionArray[i] = ['', '']; // مقدار اولیه برای هر سوال
 
+        const questionElement = document.getElementById(questionIds[i]);
+        if (questionElement) {
+            questionElement.innerHTML += ` سوال: ${id + 1}`;
+            questionElement.setAttribute('data-HSID', `${id + 1}`);
+            id++;
+        }
+    }
+}
 
-  document.querySelectorAll('input[type="radio"]').forEach(radio => {  
-    radio.addEventListener('change', function() {  
-        // استخراج شماره سوال از name خاصیت radio
-        const questionIdFromName = radio.name.split('_')[1]; 
-
-        // پیدا کردن div.card-header مربوط به این سوال
+document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        const questionIdFromName = radio.name.split('_')[1];
         const parentDiv = document.querySelector(`div.card-header[id="question_${questionIdFromName}"]`);
 
-        if (!parentDiv) {
-            console.error('No matching question container found for radio:', radio);
-            return;
-        }
+        if (!parentDiv) return console.error('No matching question container found for radio:', radio);
 
         const dataHSID = parentDiv.getAttribute('data-hsid');
-        
-        if (!dataHSID) {
-            console.error('data-HSID not found for question container:', parentDiv);
-            return;
-        }
+        if (!dataHSID) return console.error('data-HSID not found for question container:', parentDiv);
 
-        const questionId = parseInt(dataHSID, 10);  
-        answers[questionId] = radio.id;
- 
-        questionArray[questionId - 1][0] = radio.id.split('_')[1];
-        questionArray[questionId - 1][1] = radio.id.split('_')[3];
+        const questionId = parseInt(dataHSID, 10);
 
-        console.log('Updated Selected Answers:', answers);
+        // ذخیره مقدار انتخاب‌شده در آرایه دو‌بعدی
+        questionArray[questionId - 1] = [radio.id.split('_')[1], radio.id.split('_')[3]];
         console.log('Updated Question Array:', questionArray);
-    });  
+    });
 });
 
-// Handle form submission  
-document.getElementById('quizForm').addEventListener('submit', function(event) {  
-  event.preventDefault(); 
-  $.ajax({
-      type: 'POST',
-      url: '/submit-answer/',
-      data: {
-          answers: questionArray,
-      },
-      headers: {
-          'X-CSRFToken': $('input[name="csrfmiddlewaretoken"]').val()
-      },
-      success: function () {
-          alert("kooooo");
-      },
-      error: function (data) {
-          if (data.responseJSON && data.responseJSON.error) {
-              alert(data.responseJSON.error);
-          } else {
-              alert('An error occurred.');
-          }
-      }
-  });
+document.getElementById('quizForm').addEventListener('submit', function(event) {
+    event.preventDefault();
 
-  console.log('Final Question Array:', questionArray); // Log final question array  
+    const finalData = { answers: questionArray };
+    console.log('Data being sent:', finalData); // این خط رو اضافه کن
 
-  // Send answers to the server or process them as needed  
+    $.ajax({
+    type: 'POST',
+    url: '/submit-answer/',
+    data: JSON.stringify({ answers: [['1', '2'], ['2', '1']] }),
+    contentType: "application/json",
+    headers: {
+        'X-CSRFToken': $('input[name="csrfmiddlewaretoken"]').val()
+    },
+    success: function(response) {
+        console.log('Success:', response);
+    },
+    error: function(xhr) {
+        console.log('Error:', xhr.responseText);
+    }
+});
 });
 
-// Run function after page load  
-window.onload = function() {  
-    createQuestionArray();  
-};  
 
+window.onload = function() {
+    createQuestionArray();
+};
 
 </script>  
 {% endblock %}  
