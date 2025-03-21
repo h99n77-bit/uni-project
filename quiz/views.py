@@ -1,3 +1,4 @@
+from django.db.models import F
 from django.views.generic import TemplateView, DetailView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import JsonResponse
@@ -37,12 +38,23 @@ class DetailQuizView(LoginRequiredMixin, DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        try:
-            questions = Question.objects.filter(quiz=kwargs.get('object'))
-            context['questions'] = questions
-            context['questions_count'] = len(questions)
-        except Exception as e:
-            print(e)
+        quiz = self.object
+        user = self.request.user
+
+        questions = Question.objects.filter(quiz=quiz)
+        context['questions'] = questions
+        context['questions_count'] = questions.count()
+
+        user_answers = Answer.objects.filter(user=user, question__quiz=quiz)
+
+        if user_answers.count() == questions.count():
+            correct_answers = user_answers.filter(selected_option=F('question__correct_option')).count()
+            score = (correct_answers / questions.count()) * 100
+            context['score'] = round(score, 2)
+            context['has_finished'] = True
+        else:
+            context['has_finished'] = False
+
         return context
 
 

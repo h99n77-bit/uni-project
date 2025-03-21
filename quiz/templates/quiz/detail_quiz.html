@@ -26,6 +26,10 @@
     </div>  
   </section>  
 
+{% if has_finished %}
+    <h2>نتیجه آزمون شما</h2>
+    <p>نمره شما: {{ score }}%</p>
+{% else %}
   <form method="post" id="quizForm">
     {% csrf_token %}  
 
@@ -69,7 +73,8 @@
       style="background-color: #5d54a4"  
       value="ثبت و پایان آزمون"  
     />  
-  </form>  
+  </form>
+{% endif %}
 </div>  
 
 
@@ -145,7 +150,7 @@ document.getElementById('quizForm').addEventListener('submit', function(event) {
         },
         success: function(response) {
             console.log('Success:', response);
-            alert("جواب‌ها با موفقیت ارسال شد!");
+            window.location.reload();
         },
         error: function(xhr) {
             console.log('Error:', xhr.responseText);
