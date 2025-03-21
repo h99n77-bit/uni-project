@@ -1,9 +1,11 @@
 from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
+from django.db.models import F
 from django.urls import reverse_lazy
 from django.views.generic import FormView, UpdateView
 
+from quiz.models import Quiz, Answer
 from .forms import SignUpForm, CustomLoginForm, EditProfileForm
 from .models import CustomUser
 
@@ -33,3 +35,30 @@ class ProfileView(LoginRequiredMixin, UpdateView):
 
     def get_object(self, queryset=None):
         return self.request.user
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+
+        user_quizzes = Quiz.objects.filter(question__answer__user=user).distinct()
+
+        quiz_results = []
+        for quiz in user_quizzes:
+            questions_count = quiz.question_set.count()
+            correct_answers = Answer.objects.filter(
+                user=user,
+                question__quiz=quiz,
+                selected_option=F('question__correct_option')
+            ).count()
+
+            if questions_count > 0:
+                score = (correct_answers / questions_count) * 100
+                quiz_results.append({
+                    "quiz": quiz,
+                    "score": round(score, 2),
+                    "questions_count": questions_count,
+                    "correct_answers": correct_answers,
+                })
+
+        context["quiz_results"] = quiz_results
+        return context
