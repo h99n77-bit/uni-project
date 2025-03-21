@@ -1,4 +1,5 @@
 from django.views.generic import TemplateView, DetailView
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import JsonResponse
 import json
 from .models import Quiz, Question, Answer
@@ -18,7 +19,7 @@ class HomeView(TemplateView):
 
 class ListQuizView(TemplateView):
     template_name = 'quiz/quiz.html'
-    
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         try:
@@ -28,9 +29,11 @@ class ListQuizView(TemplateView):
         return context
 
 
-class DetailQuizView(DetailView):
+class DetailQuizView(LoginRequiredMixin, DetailView):
     template_name = 'quiz/detail_quiz.html'
     model = Quiz
+    login_url = '/core/login/'
+    redirect_field_name = 'next'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -41,9 +44,8 @@ class DetailQuizView(DetailView):
         except Exception as e:
             print(e)
         return context
-    
-    
-    
+
+
 def submit_answer(request):
     if request.method == 'POST':
         try:
