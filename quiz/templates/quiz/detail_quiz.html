@@ -118,28 +118,42 @@ document.querySelectorAll('input[type="radio"]').forEach(radio => {
         console.log('Updated Question Array:', questionArray);
     });
 });
-
-document.getElementById('quizForm').addEventListener('submit', function(event) {
-    event.preventDefault();
+document.getElementById('quizForm').addEventListener('submit', function(event) {  
+    event.preventDefault(); 
 
     const finalData = { answers: questionArray };
-    console.log('Data being sent:', finalData); // این خط رو اضافه کن
+    console.log('Data being sent:', finalData);
+
+    // چک کردن اینکه هیچ سوال خالی نباشه
+    const hasEmptyAnswer = questionArray.some(answer => 
+        answer[0] === '' || answer[1] === ''
+    );
+
+    if (hasEmptyAnswer) {
+        alert('لطفاً همه سوال‌ها را پاسخ دهید!');
+        console.log('Error: Some questions are unanswered');
+        return; // جلوگیری از ارسال
+    }
 
     $.ajax({
-    type: 'POST',
-    url: '/submit-answer/',
-    data: JSON.stringify({ answers: [['1', '2'], ['2', '1']] }),
-    contentType: "application/json",
-    headers: {
-        'X-CSRFToken': $('input[name="csrfmiddlewaretoken"]').val()
-    },
-    success: function(response) {
-        console.log('Success:', response);
-    },
-    error: function(xhr) {
-        console.log('Error:', xhr.responseText);
-    }
-});
+        type: 'POST',
+        url: '/submit-answer/',
+        data: JSON.stringify(finalData),
+        contentType: "application/json",
+        headers: {
+            'X-CSRFToken': $('input[name="csrfmiddlewaretoken"]').val()
+        },
+        success: function(response) {
+            console.log('Success:', response);
+            alert("جواب‌ها با موفقیت ارسال شد!");
+        },
+        error: function(xhr) {
+            console.log('Error:', xhr.responseText);
+            alert('خطایی رخ داد: ' + xhr.responseText);
+        }
+    });
+
+    console.log('Final Question Array:', questionArray);  
 });
 
 

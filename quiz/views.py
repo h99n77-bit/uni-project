@@ -1,6 +1,6 @@
 from django.views.generic import TemplateView, DetailView
 from django.http import JsonResponse
-
+import json
 from .models import Quiz, Question, Answer
 
 
@@ -41,29 +41,52 @@ class DetailQuizView(DetailView):
         except Exception as e:
             print(e)
         return context
-
-
+    
+    
+    
 def submit_answer(request):
-    if request.method == 'POST' and request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-        print(request.POST)
-        answers = request.POST.get('answers')
-
+    if request.method == 'POST':
         try:
-            for answer in answers:
-                question = Question.objects.get(pk=answer[0])
-                if answer[1] == 1:
-                    selected_option = 'o1'
-                elif answer[1] == 2:
-                    selected_option = 'o2'
-                elif answer[1] == 3:
-                    selected_option = 'o3'
-                else:
-                    selected_option = 'o4'
+            # دیتا رو از request.body بخون و پارس کن
+            print("Raw body:", request.body)  # برای دیباگ
+            data = json.loads(request.body)
+            print("Parsed data:", data)
+            answers = data.get('answers')  # گرفتن لیست answers از JSON
 
-                Answer.objects.create(question=question, user=request.user,
-                                      selected_option=selected_option)
+            if not answers:
+                return JsonResponse({'status': 'error', 'message': 'هیچ پاسخی ارسال نشده!'}, status=400)
+
+            for answer in answers:
+                question_id = answer[0]  # آیدی سوال
+                option_number = answer[1]  # شماره گزینه
+
+                # گرفتن سوال از دیتابیس
+                question = Question.objects.get(pk=question_id)
+
+                # مپ کردن شماره گزینه به فیلد مدل
+                option_map = {
+                    '1': 'o1',
+                    '2': 'o2',
+                    '3': 'o3',
+                    '4': 'o4'
+                }
+                selected_option = option_map.get(str(option_number), 'o4')  # پیش‌فرض o4 اگه نامعتبر بود
+
+                # ثبت جواب
+                Answer.objects.create(
+                    question=question,
+                    user=request.user,
+                    selected_option=selected_option
+                )
+
             return JsonResponse({'status': 'success', 'message': 'جواب‌ها ثبت شدند!'})
+        except json.JSONDecodeError as e:
+            print("JSON Error:", str(e))
+            return JsonResponse({'status': 'error', 'message': 'فرمت JSON نامعتبر است!'}, status=400)
+        except Question.DoesNotExist:
+            print("Question not found")
+            return JsonResponse({'status': 'error', 'message': 'سوال پیدا نشد!'}, status=400)
         except Exception as e:
-            print(e)
+            print("Exception:", str(e))
             return JsonResponse({'status': 'error', 'message': 'خطایی رخ داده است!'}, status=400)
     return JsonResponse({'status': 'error', 'message': 'درخواست نامعتبر است!'}, status=400)
