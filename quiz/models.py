@@ -39,6 +39,9 @@ class Question(models.Model):
 
     created_at = jmodels.jDateTimeField(default=now, verbose_name="تاریخ ایجاد")
 
+    def __str__(self):
+        return f"{self.quiz.name} - سوال {self.pk}: {self.question[:50]}..."
+
 
 class Answer(models.Model):
     SELECTED_OPTION_CHOICES = (
@@ -56,6 +59,10 @@ class Answer(models.Model):
 
     @property
     def is_correct(self):
-        if self.selected_option == self.question.correct_option:
-            return True
-        return False
+        return self.selected_option == self.question.correct_option
+
+    def __str__(self):
+        return f"{self.user.username} → {self.question.question[:30]}..."
+
+    class Meta:
+        unique_together = ('question', 'user')
